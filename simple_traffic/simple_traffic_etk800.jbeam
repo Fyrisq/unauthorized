@@ -1,0 +1,1280 @@
+{
+"simple_traffic_bf20_engine": {
+     "information":{
+        "authors":"synsol",
+        "name":"Engine",
+     }
+    "slotType" : "simple_traffic_bf20_engine",
+    "slots": [
+            ["type", "default", "description"]
+            ["simple_traffic_bf20_transmission","simple_traffic_bf20_transmission", "Transmission"]
+        ],
+    "powertrain" : [
+            ["type", "name", "inputName", "inputIndex"],
+            ["combustionEngine", "mainEngine", "dummy", 0],
+        ],
+    "mainEngine": {
+        "torque":[
+            ["rpm", "torque"],
+            [0, 0],
+            [500, 135],
+            [1000, 177],
+            [2000, 215],
+            [2500, 230],
+            [3000, 233],
+            [4000, 238],
+            [4500, 235],
+            [5000, 228],
+            [6000, 212],
+            [7000, 163],
+            [7500, 150],
+        ],
+        "idleRPM":650,
+        //max capable
+        "maxRPM":7000,
+        "inertia":0.10,
+        "friction":14,
+        "dynamicFriction":0.0239,
+        "engineBrakeTorque":36,
+        //"burnEfficiency":0.42,
+        "burnEfficiency":[
+            [0, 0.12],
+            [0.05, 0.28],
+            [0.4, 0.51],
+            [0.7, 0.48],
+            [1, 0.34],
+        ],
+        //fuel system
+        "energyStorage": "mainTank",
+        "requiredEnergyType":"gasoline",
+
+        //exhaust
+        "instantAfterFireSound": "event:>Vehicle>Afterfire>i4_01>single",
+        "sustainedAfterFireSound": "event:>Vehicle>Afterfire>i4_01>multi",
+        "shiftAfterFireSound": "event:>Vehicle>Afterfire>i4_01>shift",
+        "particulates":0.015,
+        "instantAfterFireCoef": 0.25,
+        "sustainedAfterFireCoef": 0.1,
+        "afterFireAudibleThresholdShift":150000,
+        "instantAfterFireVolumeCoef": 0.6,
+        "sustainedAfterFireVolumeCoef": 0.3,
+        "shiftAfterFireVolumeCoef": 0.5,
+
+        //cooling and oil system,
+        "thermalsEnabled":false,
+        "engineBlockMaterial":"aluminum",
+        "oilVolume":4,
+
+        //engine durability
+        "maxTorqueRating": 370,
+        "maxOverTorqueDamage": 400,
+
+        //node beam interface
+        "torqueReactionNodes:":["f4l","f2","b1"],
+        "waterDamage": {"[engineGroup]:":["engine_intake"]},
+        "radiator": {"[engineGroup]:":["radiator"]},
+        "engineBlock": {"[engineGroup]:":["engine_block"]},
+        "breakTriggerBeam":"engine",
+        "uiName":"Engine",
+
+        "soundConfig": "soundConfig",
+        "soundConfigExhaust": "soundConfigExhaust",
+
+        //starter motor
+        "starterSample":"event:>Engine>Starter>i4_2009_eng",
+        "starterSampleExhaust":"event:>Engine>Starter>i4_2009_exh",
+        "shutOffSampleEngine":"event:>Engine>Shutoff>i4_2009_eng",
+        "shutOffSampleExhaust":"event:>Engine>Shutoff>i4_2009_exh",
+        "starterVolume":0.76,
+        "starterVolumeExhaust":0.76,
+        "shutOffVolumeEngine":0.76,
+        "shutOffVolumeExhaust":0.76,
+        "idleRPMStartRate":1.25,
+        "idleRPMStartCoef":1.2,
+
+        //turbocharger name
+        "turbocharger":"turbocharger",
+        "$*instantAfterFireCoef": 1.5,
+        "$*sustainedAfterFireCoef": 4,
+    },
+    "soundConfig": {
+        "sampleName": "I4_2_engine",
+        "intakeMuffling": 0.4,
+
+        "mainGain": -5,
+        "onLoadGain":1,
+        "offLoadGain":0.84,
+
+        "maxLoadMix": 0.9,
+        "minLoadMix": 0,
+
+        "eqLowGain": -6,
+        "eqLowFreq": 500,
+        "eqLowWidth": 0.1,
+
+        "eqHighGain": -5,
+        "eqHighFreq": 1500,
+        "eqHighWidth": 0.2,
+
+        "lowShelfGain":-2,
+        "lowShelfFreq":80,
+
+        "highShelfGain":-4
+        "highShelfFreq":4500,
+
+        "fundamentalFrequencyCylinderCount":4,
+        "eqFundamentalGain": -2,
+    },
+    "soundConfigExhaust": {
+        "sampleName": "I4_2_exhaust",
+
+        "mainGain": 2,
+        "onLoadGain":1,
+        "offLoadGain":0.8,
+
+        "maxLoadMix": 0.8,
+        "minLoadMix": 0,
+
+        "eqLowGain": 8,
+        "eqLowFreq": 500,
+        "eqLowWidth": 0.2,
+
+        "eqHighGain": -4,
+        "eqHighFreq": 3000,
+        "eqHighWidth": 0.2,
+
+        "lowShelfGain":6,
+        "lowShelfFreq":140,
+
+        "highShelfGain":2,
+        "highShelfFreq":6000,
+
+        "fundamentalFrequencyCylinderCount":4,
+        "eqFundamentalGain": -4,
+    },
+    "turbocharger": {
+        "bovSoundFileName":"event:>Vehicle>Forced_Induction>Turbo_01>turbo_bov",
+        "hissLoopEvent":"event:>Vehicle>Forced_Induction>Turbo_01>turbo_hiss",
+        "whineLoopEvent":"event:>Vehicle>Forced_Induction>Turbo_01>turbo_spin",
+        "turboSizeCoef": 0.4,
+        "bovSoundVolumeCoef": 0.35,
+        "hissVolumePerPSI": 0.01,
+        "whineVolumePer10kRPM": 0.0033,
+        "whinePitchPer10kRPM": 0.05,
+        "wastegateStart":12.3,
+        "wastegateLimit":12.4,
+        "maxExhaustPower": 850,
+        "backPressureCoef": 0.0000005,
+        "pressureRatePSI": 30,
+        "frictionCoef": 15.5,
+        "inertia":0.30,
+        "damageThresholdTemperature": 610,
+        "pressurePSI":[
+            //turbineRPM, pressure(PSI)
+            [0,         -3.5],
+            [30000,     -1.5],
+            [60000,     7],
+            [90000,     11],
+            [150000,    14],
+            [200000,    19],
+            [250000,    25],
+        ],
+        "engineDef":[
+            //engineRPM, efficiency, exhaustFactor
+            [0,     0.0,    0.4],
+            [650,   0.75,   0.5],
+            [1000,   0.97,   0.8],
+            [1200,  0.94,   1.0],
+            [2000,  0.71,    1.0],
+            [2500,  0.60,    1.0],
+            [3000,  0.60,    1.0],
+            [4000,  0.60,    1.0],
+            [5000,  0.50,    1.0],
+            [6000,  0.37,    1.0],
+            [7000,  0.40,    1.0],
+        ],
+    },
+    "vehicleController": {
+        "clutchLaunchStartRPM":1500,
+        "clutchLaunchTargetRPM":2000,
+        //**highShiftDown can be overwritten by automatic transmissions**
+        "highShiftDownRPM":[0,0,0,2800,3800,4300,4700,4700],
+        //**highShiftUp can be overwritten by intake modifications**
+        "highShiftUpRPM":6800,
+    },
+},
+"simple_traffic_bf20_transmission": {
+    "information":{
+        "authors":"Synsol",
+        "name":"Transmission",
+    }
+    "slotType" : "simple_traffic_bf20_transmission",
+    "gearbox": {
+        "uiName":"Gearbox",
+        "gearRatios":[-3.30, 0, 4.71, 3.14, 2.11, 1.67, 1.285, 1.00, 0.84, 0.67],
+        "parkLockTorque":2000,
+        "oneWayViscousCoef":40,
+        "gearChangeTime": 0.1,
+        "shiftEfficiency":0.8,
+        "friction": 9,
+        "gearboxNode:":["f2"],
+    },
+    "vehicleController": {
+        "automaticModes":"PRNDSM",
+        "shiftDownRPMOffsetCoef":1.15,
+        "calculateOptimalLoadShiftPoints": true,
+        "transmissionGearChangeDelay":0.5,
+        "aggressionHoldOffThrottleDelay":2.5,
+        "aggressionSmoothingUp":2,
+        "aggressionSmoothingDown":0.2,
+        "gearboxDecisionSmoothingUp":2,
+        "gearboxDecisionSmoothingDown":2,
+        "lowShiftDownRPM":1300,
+        "lowShiftUpRPM":2100,
+        "maxGearChangeTime": 0.6,
+        "minGearChangeTime": 0.3,
+        "sportGearChangeTime": 0.1,
+        "throttleCoefWhileShifting": 0.5,
+    },
+        "powertrain" : [
+        ["type", "name", "inputName", "inputIndex"],
+        ["torqueConverter", "torqueConverter", "mainEngine", 1],
+        ["automaticGearbox", "gearbox", "torqueConverter", 1],
+
+        //fwd
+        //["differential", "frontDiff", "gearbox", 1, {"diffType":"open", "gearRatio":4.11, "diffTorqueSplit":0.50}],
+
+        //awd
+        //["differential", "centreDiff", "gearbox", 1, {"diffType":"open", "gearRatio":1.00, "diffTorqueSplit":1.0}],
+        //["shaft",            "frontDriveShaft",      "centreDiff", 1 ],
+        //["differential", "frontDiff", "frontDriveShaft", 1, {"diffType":"open", "gearRatio":4.23, "diffTorqueSplit":0.50}],
+        //["shaft",            "rearDriveShaft",      "centreDiff", 2 ],
+        //["differential", "rearDiff", "rearDriveShaft", 1, {"diffType":"open", "gearRatio":4.23, "diffTorqueSplit":0.50}],
+
+
+        //rwd
+        ["shaft", "driveshaft", "gearbox", 1, {"friction":0, "electricsName":"driveshaft"}],
+        ["differential", "rearDiff", "driveshaft", 1, {"diffType":"open", "gearRatio":3.23, "diffTorqueSplit":0.50}],
+
+        ["shaft", "wheelaxleRL", "rearDiff", 1, {"connectedWheel":"RL", "breakTriggerBeam":"axle_RL", "friction":0, "electricsName":"axle_RL"}],
+        ["shaft", "wheelaxleRR", "rearDiff", 2, {"connectedWheel":"RR", "breakTriggerBeam":"axle_RR", "friction":0, "electricsName":"axle_RR"}],
+
+        //["shaft", "fixaxleFL", "frontDiff", 1,  {"friction":0}],
+        //["shaft", "fixaxleFR", "frontDiff", 2,  {"friction":0}],
+
+        ["shaft", "wheelaxleFL", "fixaxleFL", 1,  {"connectedWheel":"FL", "breakTriggerBeam":"axle_FL", "friction":0, "electricsName":"axle_FL", "visualShaftAVName":"outputAV1"}],
+        ["shaft", "wheelaxleFR", "fixaxleFR", 1,  {"connectedWheel":"FR", "breakTriggerBeam":"axle_FR", "friction":0, "electricsName":"axle_FR", "visualShaftAVName":"outputAV1"}],
+    ],
+},
+"simple_traffic_bf20":
+{
+    "information":{
+        "authors":"Synsol",
+        "isAuxiliary": true,
+        "name":"SIMPLIFIED TRAFFIC",
+        "value":30000,
+    }
+
+    "slotType" : "bf20_body",
+    "slots": [
+        ["type", "default", "description"]
+        ["simple_traffic_bf20_engine","simple_traffic_bf20_engine","Engine" {"coreSlot":true}]
+        ["simple_traffic_bf20_wheels_F","simple_traffic_bf20_wheels_F","Front Wheels"{"nodeOffset":{"x":0.01, "y":-0.01, "z":-0.43}, "coreSlot":true}],
+        ["simple_traffic_bf20_wheels_R","simple_traffic_bf20_wheels_R","Rear Wheels"{"nodeOffset":{"x":0.01, "y":-0.01, "z":-0.43}, "coreSlot":true}],
+        ["simple_traffic_bf20_bumper_F","simple_traffic_bf20_bumper_F","Front Bumper"],
+        ["simple_traffic_bf20_bumper_R","simple_traffic_bf20_bumper_R","Rear Bumper"],
+        ["simple_traffic_bf20_hood","simple_traffic_bf20_hood","Hood"],
+        ["simple_traffic_bf20_trunk","simple_traffic_bf20_trunk","Trunk"],
+        ["simple_traffic_bf20_mirrors","simple_traffic_bf20_mirrors","Mirrors"],
+        ["simple_traffic_bf20_licenseplate","simple_traffic_bf20_licenseplate","License Plate"],
+        ["soundscape_horn", "soundscape_horn_6", "Horn"],
+    ],
+    "controller": [
+        ["fileName"],
+        ["vehicleController", {}],
+    ],
+    "refNodes": [
+        ["ref:", "back:", "left:", "up:", "leftCorner:", "rightCorner:"],
+        ["b2", "b3", "b2l", "b6", "f3ll", "f3rr"],
+    ],
+    "soundscape": [
+        ["name", "src"],
+        {"node:":"f3"},
+    ],
+    "cameraChase":{
+        "distance":5.1,
+        "distanceMin":2,
+        "defaultRotation":{"x":0,"y":-12,"z":0},
+        "offset":{"x":0.0, "y":-0.1, "z":1.2},
+        "fov":65,
+    },
+    "cameraExternal":{
+        "distance":5.1,
+        "distanceMin":2,
+        "offset":{"x":0.0, "y":-0.1, "z":0.34},
+        "fov":65,
+    },
+    "glowMap":{
+        "bf20_screen":     {"simpleFunction":"nop", "off":"digidash_screen_dmg", "on":"digidash_screen_dmg"},
+    },
+    "variables": [
+        ["name", "type", "unit", "category", "default", "min", "max", "title", "description"]
+        ["$fuel", "range", "L", "Engine", 52.5, 0, 70, "Fuel Volume", "Initial Fuel Volume", {"stepDis":0.5}]
+    ],
+    "energyStorage": [
+        ["type", "name"],
+        ["fuelTank", "mainTank"],
+    ],
+    "mainTank": {
+        "energyType":"gasoline",
+        "fuelCapacity": 70,
+        "startingFuelCapacity": "$fuel",
+        "fuel": {"[engineGroup]:":["fuel"]},
+        "breakTriggerBeam": "fuelTank",
+    }
+    "props": [
+        ["func",     "mesh",          "idRef:", "idX:", "idY:", "baseRotation",            "rotation",            "translation",         "min", "max", "offset", "multiplier"],
+        ["steering", "bf20_steer",     "b1","b1l","b2",  {"x":20, "y":0, "z":0},  {"x":0, "y":0, "z":1}, {"x":0, "y":0, "z":0}, -1000, 1000, 0, 1],
+        //["gear_A"   ,"bf20_shifter_A", "b1","b1l","b2",  {"x":85, "y":0, "z":0}, {"x":1, "y":0, "z":0}, {"x":0, "y":0.06, "z":0.01}, 0, 1, 0, 1],
+
+        ["brake",        "bf20_brakepedal",    "b1","b1l","b2",        {"x":90 "y":0, "z":0},   {"x":-20, "y":0, "z":0},   {"x":0.0, "y":0, "z":0}, 0, 1, 0, 1],
+        ["throttle",     "bf20_gaspedal",      "b1","b1l","b2",        {"x":90, "y":0, "z":0},   {"x":-14, "y":0, "z":0},   {"x":0.0, "y":0, "z":0}, 0, 1, 0, 1],
+        //turn signal stalk
+        ["turnsignal",   "bf20_signalstalk",   "b1","b1l","b2",        {"x":20, "y":0, "z":0}, {"x":0, "y":0, "z":0},   {"x":0, "y":0, "z":0}, -1, 1, 0.8, 1],
+        //wiper stalk
+        ["wipers",       "bf20_wiperstalk",    "b1","b1l","b2",        {"x":20, "y":-5, "z":5}, {"x":0, "y":0, "z":0},    {"x":0, "y":0, "z":0}, -1, 1, -0.8, 1],
+
+        ["driveshaft", "bf20_driveshaft", "b3", "b3r", "b1",    {"x":-88, "y":0, "z":0}, {"x":0, "y":1, "z":0} , {"x":0, "y":0, "z":0}, -360, 360, 0, 1,{"breakGroup":"driveshaft","deformGroup":"driveshaft","optional":true}],
+
+        {
+            "lightInnerAngle":0,
+            "lightOuterAngle":120,
+            "lightBrightness":0.25,
+            "lightRange":70,
+            "lightColor":{"r":235, "g":235, "b":255, "a":255},
+            "lightAttenuation":{"x":0, "y":1, "z":1},
+            "lightCastShadows":true,
+            "flareName":"vehicleHeadLightFlare",
+            "flareScale":0.25,
+            "cookieName":"art/special/BNG_light_cookie_headlight.dds"
+            "texSize":512,
+            "shadowSoftness":0.4,
+        },
+        //low beams
+        ["lowbeam", "SPOTLIGHT", "f3rr", "f3r", "f1rr", {"x":0, "y":0, "z":-30}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 0, 0, 1,
+        {"baseTranslation":{"x":0.15, "y":0.1, "z":0.0},"lightRange":50,"lightBrightness":0.4,"flareScale":0.07,"lightOuterAngle":80,"deformGroup":"headlightglass_R_break"}],
+        ["lowbeam", "SPOTLIGHT", "f3ll", "f3l", "f1ll", {"x":10, "y":0, "z":-150}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 0, 0, 1,
+        {"baseTranslation":{"x":0.15, "y":0.1, "z":0.0},"lightRange":50,"lightBrightness":0.4,"flareScale":0.07,"lightOuterAngle":80,"deformGroup":"headlightglass_L_break"}],
+        //high beams
+        ["highbeam", "SPOTLIGHT", "f3rr", "f3r", "f1rr", {"x":0, "y":0, "z":-30}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 0, 0, 1,
+        {"baseTranslation":{"x":0.15, "y":0.1, "z":0.05},"lightRange":80,"lightBrightness":0.8,"flareScale":0.08,"lightOuterAngle":80,"deformGroup":"headlightglass_R_break"}],
+        ["highbeam", "SPOTLIGHT", "f3ll", "f3l", "f1ll", {"x":0, "y":0, "z":-150}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 0, 0, 1,
+        {"baseTranslation":{"x":0.15, "y":0.1, "z":-0.05},"lightRange":80,"lightBrightness":0.8,"flareScale":0.08,"lightOuterAngle":80,"deformGroup":"headlightglass_R_break"}],
+        {
+            "lightInnerAngle":0,
+            "lightOuterAngle":120,
+            "lightRange":8,
+            "lightColor":{"r":255, "g":10, "b":0, "a":255},
+            "lightAttenuation":{"x":0, "y":1, "z":1},
+            "lightCastShadows":false,
+            "flareName":"vehicleBrakeLightFlare",
+        },
+        //brake lights
+        ["brake", "SPOTLIGHT", "r2rr", "r2r", "r1rr", {"x":0, "y":0, "z":180}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 0, 0, 1,
+        {"baseTranslation":{"x":0.15, "y":0.1, "z":-0.0},"flareScale":0.05,"lightBrightness":0.06,"deformGroup":"taillight_R_break"}],
+        ["brake", "SPOTLIGHT", "r2ll", "r2l", "r1ll", {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 0, 0, 1,
+        {"baseTranslation":{"x":0.15, "y":0.1, "z":0.0},"flareScale":0.05,"lightBrightness":0.06,"deformGroup":"taillight_L_break"}],
+        //taillights
+        ["lowhighbeam", "SPOTLIGHT", "r2rr", "r2r", "r1rr", {"x":0, "y":0, "z":180}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 0, 0, 1,
+        {"baseTranslation":{"x":0.15, "y":0.1, "z":-0.0},"flareScale":0.03,"lightBrightness":0.04,"lightRange":8,"deformGroup":"taillight_R_break"}],
+        ["lowhighbeam", "SPOTLIGHT", "r2ll", "r2l", "r1ll", {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 0, 0, 1,
+        {"baseTranslation":{"x":0.15, "y":0.1, "z":0.0},"flareScale":0.03,"lightBrightness":0.04,"lightRange":8,"deformGroup":"taillight_L_break"}],
+     ],
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["etk_header_i4_turbo", ["bf20_simple_body"]],
+        ["etk_intake_i4_turbo", ["bf20_simple_body"]],
+        ["etk_icpipe_t_i4", ["bf20_simple_body"]],
+        ["etk_icpipe_i_i4", ["bf20_simple_body"]],
+        ["etk_intercooler", ["bf20_simple_body"]],
+
+        ["bf20_engbaycrap", ["bf20_simple_body"], []],
+        ["bf20_radiator", ["bf20_simple_body"], []],
+        ["bf20_exhaust_R", ["bf20_simple_body"], []],
+        ["bf20_exhausttip_R_a", ["bf20_simple_body"], []],
+        ["etk_engine_i4", ["bf20_simple_body"], []],
+        ["etk_transmission", ["bf20_simple_body"], []],
+
+        ["bf20_gauges", ["bf20_simple_body"]],
+        ["bf20_decals_gauges", ["bf20_simple_body"]],
+        ["bf20_intmirror", ["bf20_simple_body"]],
+        ["bf20_sunvisor", ["bf20_simple_body"]],
+        ["bf20_radsupport", ["bf20_simple_body"]],
+        ["bf20_heatshield", ["bf20_simple_body"]],
+
+        ["bf20_body", ["bf20_simple_body"], []],
+        ["bf20_roof", ["bf20_simple_body"], []],
+        ["bf20_roofcover", ["bf20_simple_body"]],
+        ["bf20_screen", ["bf20_simple_body"]],
+        ["bf20_fender_L", ["bf20_simple_body"], []],
+        ["bf20_fender_R", ["bf20_simple_body"], []],
+
+        ["bf20_door_FL", ["bf20_simple_body", "bf20_door_FL"], []],
+        ["bf20_door_FR", ["bf20_simple_body", "bf20_door_FR"], []],
+        ["bf20_door_RL", ["bf20_simple_body", "bf20_door_RL"], []],
+        ["bf20_door_RR", ["bf20_simple_body", "bf20_door_RR"], []],
+
+        ["bf20_doorpanel_FL", ["bf20_simple_body", "bf20_door_FL"], []],
+        ["bf20_doorpanel_FR", ["bf20_simple_body", "bf20_door_FR"], []],
+        ["bf20_doorpanel_RR", ["bf20_simple_body", "bf20_door_RR"], []],
+        ["bf20_doorpanel_RL", ["bf20_simple_body", "bf20_door_RL"], []],
+
+        ["bf20_dash", ["bf20_simple_body"], []],
+        ["bf20_subframe_F", ["bf20_simple_body"], []],
+        ["bf20_subframe_R", ["bf20_simple_body"], []],
+        ["bf20_bumperbar_F", ["bf20_simple_body"], []],
+
+        ["bf20_tubs", ["bf20_simple_body"], []],
+        ["bf20_fueltank", ["bf20_simple_body"], []],
+
+        {"deformGroup":"doorglass_FR_break", "deformMaterialBase":"bf20_glass", "deformMaterialDamaged":"bf20_glass_dmg"},
+        ["bf20_doorglass_FR", ["bf20_simple_body", "bf20_door_FR"],[]{"deformSound":"event:>Destruction>Vehicle>Glass>glassbreaksound5", "deformVolume":0.7}],
+        {"deformGroup":"doorglass_FL_break", "deformMaterialBase":"bf20_glass", "deformMaterialDamaged":"bf20_glass_dmg"},
+        ["bf20_doorglass_FL", ["bf20_simple_body", "bf20_door_FL"],[]{"deformSound":"event:>Destruction>Vehicle>Glass>glassbreaksound5", "deformVolume":0.7}],
+
+        {"deformGroup":"doorglass_RR_break", "deformMaterialBase":"bf20_glass", "deformMaterialDamaged":"bf20_glass_dmg"},
+        ["bf20_doorglass_RR", ["bf20_simple_body", "bf20_door_RR"],[]{"deformSound":"event:>Destruction>Vehicle>Glass>glassbreaksound5", "deformVolume":0.7}],
+        {"deformGroup":"doorglass_RL_break", "deformMaterialBase":"bf20_glass", "deformMaterialDamaged":"bf20_glass_dmg"},
+        ["bf20_doorglass_RL", ["bf20_simple_body", "bf20_door_RL"],[]{"deformSound":"event:>Destruction>Vehicle>Glass>glassbreaksound5", "deformVolume":0.7}],
+
+        {"deformGroup":"windshield_break", "deformMaterialBase":"bf20_glass", "deformMaterialDamaged":"bf20_windshield_dmg"},
+        ["bf20_windshield", ["bf20_simple_body"],[]{"deformSound":"event:>Destruction>Vehicle>Glass>impact_glass_windscreen_01", "deformVolume":0.7}],
+        {"deformGroup":"windshield_break", "deformMaterialBase":"glass_invisible", "deformMaterialDamaged":"glass_mirror"},
+        ["bf20_windshield_dmg", ["bf20_simple_body"]],
+
+        {"deformGroup":"quarterglass_R_break", "deformMaterialBase":"bf20_glass", "deformMaterialDamaged":"bf20_glass_dmg"},
+        ["bf20_sideglass_R", ["bf20_simple_body"],[]{"deformSound":"event:>Destruction>Vehicle>Glass>glassbreaksound6", "deformVolume":0.7}],
+        {"deformGroup":"quarterglass_L_break", "deformMaterialBase":"bf20_glass", "deformMaterialDamaged":"bf20_glass_dmg"},
+        ["bf20_sideglass_L", ["bf20_simple_body"],[]{"deformSound":"event:>Destruction>Vehicle>Glass>glassbreaksound6", "deformVolume":0.7}],
+        {"deformGroup":""},
+
+        ["bf20_wipers", ["bf20_simple_body"], []],
+
+        ["bf20_seat_FL", ["bf20_simple_body"], []],
+        ["bf20_seat_FR", ["bf20_simple_body"], []],
+        ["bf20_seats_R", ["bf20_simple_body"], []],
+        ["bf20_shifterbase_A", ["bf20_simple_body"], []],
+
+        ["bf20_steeringbox", ["bf20_simple_body"], []],
+        ["bf20_lowerarm_F_a", ["susp_F"]],
+        ["bf20_lowerarm_F_b", ["susp_F"]],
+        ["bf20_hub_F", ["susp_F"]],
+        ["bf20_strut_F", ["susp_F"]],
+        ["bf20_tierod_F", ["susp_F"]],
+        ["bf20_swaybar_F", ["susp_F"]],
+
+        ["bf20_hub_R", ["hub_R"], []],
+        ["bf20_lowerarm_R", ["susp_R"], []],
+        ["bf20_upperarm_R", ["susp_R"], []],
+        ["bf20_swaybar_R", ["susp_R"], []],
+        ["bf20_halfshaft_R", ["susp_R"]],
+        ["bf20_tierod_R", ["susp_R"]],
+        ["bf20_spring_R", ["susp_R"], []],
+        ["bf20_shock_R", ["susp_R"], []],
+        ["bf20_diff", ["bf20_simple_body"], []],
+
+        ["bf20_taillightframe_R", ["bf20_simple_body"]],
+        ["bf20_taillightframe_L", ["bf20_simple_body"]],
+
+        ["bf20_headlightframe_R", ["bf20_simple_body"]],
+        ["bf20_headlightframe_L", ["bf20_simple_body"]],
+
+        {"deformGroup":"headlightglass_R_break", "deformMaterialBase":"bf20_glass", "deformMaterialDamaged":"bf20_glass_dmg"},
+        ["bf20_headlightglass_R", ["bf20_simple_body"],[]{"deformSound":"event:>Destruction>Vehicle>Glass>glassbreaksound3", "deformVolume":0.5}],
+        {"deformGroup":"headlightglass_L_break", "deformMaterialBase":"bf20_glass", "deformMaterialDamaged":"bf20_glass_dmg"},
+        ["bf20_headlightglass_L", ["bf20_simple_body"],[]{"deformSound":"event:>Destruction>Vehicle>Glass>glassbreaksound3", "deformVolume":0.5}],
+
+        {"deformGroup":"headlightglass_R_break", "deformMaterialBase":"bf20_lights", "deformMaterialDamaged":"bf20_lights_dmg"},
+        ["bf20_headlight_R", ["bf20_simple_body"]],
+        {"deformGroup":"headlightglass_L_break", "deformMaterialBase":"bf20_lights", "deformMaterialDamaged":"bf20_lights_dmg"},
+        ["bf20_headlight_L", ["bf20_simple_body"]],
+        {"deformGroup":""},
+
+        {"deformGroup":"taillight_R_break", "deformMaterialBase":"bf20_glass", "deformMaterialDamaged":"bf20_glass_dmg"},
+        ["bf20_taillightglass_R", ["bf20_simple_body"],[]{"deformSound":"event:>Destruction>Vehicle>Glass>glassbreaksound1", "deformVolume":0.5}],
+        {"deformGroup":"taillight_L_break", "deformMaterialBase":"bf20_glass", "deformMaterialDamaged":"bf20_glass_dmg"},
+        ["bf20_taillightglass_L", ["bf20_simple_body"],[]{"deformSound":"event:>Destruction>Vehicle>Glass>glassbreaksound1", "deformVolume":0.5}],
+
+        {"deformGroup":"taillight_R_break", "deformMaterialBase":"bf20_lights", "deformMaterialDamaged":"bf20_lights_dmg"},
+        ["bf20_taillight_R", ["bf20_simple_body"]],
+        {"deformGroup":"taillight_L_break", "deformMaterialBase":"bf20_lights", "deformMaterialDamaged":"bf20_lights_dmg"},
+        ["bf20_taillight_L", ["bf20_simple_body"]],
+        {"deformGroup":""},
+    ],
+     "nodes": [
+        ["id", "posX", "posY", "posZ"],
+        {"frictionCoef":0.5},
+        {"nodeMaterial":"|NM_METAL"},
+        {"collision":true},
+        {"group":"bf20_simple_body"},
+        {"selfCollision":true},
+
+       //body
+        {"nodeWeight":11.15},
+        ["b1r", -0.85204, -0.83450, 0.18300],
+        ["b1", 0.00000, -0.83450, 0.18300],
+        ["b1l", 0.85204, -0.83450, 0.18300],
+
+        ["b2r", -0.85204, 0.29450, 0.18300],
+        ["b2", 0.00000, 0.29450, 0.18300],
+        ["b2l", 0.85204, 0.29450, 0.18300],
+
+        ["b3r", -0.85204, 1.08350, 0.18300],
+        ["b3", 0.00000, 1.08350, 0.18300],
+        ["b3l", 0.85204, 1.08350, 0.18300],
+
+        ["b4r", -0.80580, 1.80891, 0.23289],
+        ["b4", 0.00009, 1.80891, 0.23289, {"afterFireAudioCoef":0.15, "afterFireVisualCoef":0.15, "afterFireVolumeCoef":0.30, "afterFireMufflingCoef":0.0, "exhaustAudioMufflingCoef":0.15, "exhaustAudioGainChange":-4}],
+        ["b4l", 0.83993, 1.80891, 0.23289],
+
+        ["b5r", -0.84204, -0.77017, 0.92200],
+        ["b5", 0.00000, -0.90517, 0.93200],
+        ["b5l", 0.84204, -0.77017, 0.92200],
+
+        ["b6r", -0.84204, 0.31050, 0.91900],
+        ["b6", 0.00000, 0.29450, 0.91900],
+        ["b6l", 0.84204, 0.31050, 0.91900],
+
+        ["b7r", -0.84204, 1.15450, 0.92800],
+        ["b7", 0.00000, 1.15450, 0.92800],
+        ["b7l", 0.84204, 1.15450, 0.92800],
+
+        ["b8r", -0.81510, 1.66000, 0.93400],
+        ["b8", 0.00000, 1.65405, 0.92305],
+        ["b8l", 0.81510, 1.66000, 0.93400],
+
+        //roof
+        ["rf1r", -0.52100, -0.09404, 1.33001],
+        ["rf1", 0.00000, -0.17004, 1.35001],
+        ["rf1l", 0.52100, -0.09404, 1.33001],
+
+        ["rf2r", -0.52100, 0.43100, 1.37471],
+        ["rf2", 0.00000, 0.43100, 1.40124],
+        ["rf2l", 0.52100, 0.43100, 1.37471],
+
+        ["rf3r", -0.52100, 1.10986, 1.34564],
+        ["rf3", 0.00000, 1.13353, 1.37927],
+        ["rf3l", 0.52100, 1.10986, 1.34564],
+
+        //wagon
+        ["rf4r", -0.52100, 1.67934, 1.26001],
+        ["rf4", 0.00000, 1.71066, 1.30501],
+        ["rf4l", 0.52100, 1.67934, 1.26001],
+
+        //front end
+        ["f1rr", -0.78541, -1.83088, 0.24115],
+        ["f1r", -0.43457, -1.93000, 0.28000],
+        ["f1", 0.00000, -1.93000, 0.28000],
+        ["f1l", 0.43457, -1.93000, 0.28000],
+        ["f1ll", 0.78541, -1.83088, 0.24115],
+
+        ["f2r", -0.84923, -1.47819, 0.26798],
+        ["f2", 0.00000, -1.47819, 0.19098, {"isExhaust":"mainEngine"}],
+        ["f2l", 0.84923, -1.47819, 0.26798],
+
+        ["f3rr", -0.78541, -1.83088, 0.77789],
+        ["f3r", -0.43457, -1.99769, 0.70789],
+        ["f3", 0.00000, -2.03369, 0.70789, {"nodeWeight":50}],
+        ["f3l", 0.43457, -1.99769, 0.70789],
+        ["f3ll", 0.78541, -1.83088, 0.77789],
+
+        ["f4r", -0.84923, -1.46219, 0.86899],
+        ["f4", 0.00000, -1.46219, 0.86899, {"nodeWeight":50}],
+        ["f4l", 0.84923, -1.46219, 0.86899],
+
+        //rear end
+        ["r1r", -0.33069, 2.18962, 0.50112],
+        ["r1rr", -0.66138, 2.15162, 0.50112],
+        ["r1", 0.00000, 2.22662, 0.32130],
+        ["r1l", 0.33069, 2.18962, 0.50112],
+        ["r1ll", 0.66138, 2.15162, 0.50112],
+
+        ["r2rr", -0.71312, 2.13504, 0.89500],
+        ["r2r", -0.35656, 2.17304, 0.89500],
+        ["r2", 0.00000, 2.17304, 0.89500],
+        ["r2l", 0.35656, 2.17304, 0.89500],
+        ["r2ll", 0.71312, 2.13504, 0.89500],
+
+        //door dent nodes
+        {"selfCollision":false},
+        {"group":"bf20_door_FR"},
+        ["d1r", -0.89633, -0.27050, 0.18300],
+        ["d2r", -0.88581, -0.23950, 0.90600],
+        {"group":"bf20_door_FL"},
+        ["d1l", 0.89633, -0.27050, 0.18300],
+        ["d2l", 0.88581, -0.23950, 0.90600],
+
+        ["d3r", -0.88581, 0.73250, 0.92300, {"group":"bf20_door_RR"}],
+        ["d3l", 0.88581, 0.73250, 0.92300, {"group":"bf20_door_RL"}],
+        {"selfCollision":true},
+        {"group":""},
+    ],
+
+  "beams": [
+        ["id1:", "id2:"],
+        {"beamStrength":"FLT_MAX"},
+
+        //enticers
+        {"beamSpring":1200000,"beamDamp":1500},
+        {"beamDeform":40000}
+        ["f4r", "b2r"],
+        ["f4l", "b2l"],
+        ["b8l", "b2l"],
+        ["b8r", "b2r"],
+        ["r2ll", "b3l"],
+        ["r2rr", "b3r"],
+        ["r2", "b3"],
+        {"beamDeform":10000}
+        ["f3ll", "b1l"],
+        ["f3", "b1"],
+        ["f3rr", "b1r"],
+        ["b5l", "b3l"],
+        ["b5r", "b3r"],
+
+        ["f4", "d2l"],
+        ["f4", "d2r"],
+        ["b8", "d3l"],
+        ["b8", "d3r"],
+
+        //engine break
+        {"beamPrecompression":1, "beamType":"|SUPPORT", "beamLongBound":1.0},
+        {"beamSpring":401000,"beamDamp":150,"beamDeform":110000},
+        {"beamPrecompression":0.6},
+        ["f3", "b5", {"name":"engine","beamStrength":35000,"disableMeshBreaking":true,"disableTriangleBreaking":true}],
+        ["f1", "b1", {"name":"engine","beamStrength":35000,"disableMeshBreaking":true,"disableTriangleBreaking":true}],
+        ["f3ll", "b5r", {"name":"engine","beamStrength":35000,"disableMeshBreaking":true,"disableTriangleBreaking":true}],
+        ["f3rr", "b5l", {"name":"engine","beamStrength":35000,"disableMeshBreaking":true,"disableTriangleBreaking":true}],
+        ["f1ll", "b1r", {"name":"engine","beamStrength":35000,"disableMeshBreaking":true,"disableTriangleBreaking":true}],
+        ["f1rr", "b1l", {"name":"engine","beamStrength":35000,"disableMeshBreaking":true,"disableTriangleBreaking":true}],
+        {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
+
+        //body main shape
+        {"deformLimitExpansion":1.2},
+        {"beamSpring":1200000,"beamDamp":1500},
+        {"beamDeform":30000}
+        //widthwise
+        ["b1r", "b1"],
+        ["b1", "b1l"],
+        ["b2r", "b2"],
+        ["b2", "b2l"],
+        ["b3r", "b3"],
+        ["b3", "b3l"],
+        ["b4r", "b4"],
+        ["b4", "b4l"],
+        ["b8r", "b8"],
+        ["b8", "b8l"],
+        ["b7r", "b7"],
+        ["b7", "b7l"],
+        ["b6r", "b6"],
+        ["b6", "b6l"],
+        ["b5r", "b5"],
+        ["b5", "b5l"],
+        //lengthwise
+        {"beamDeform":20000}
+        ["b1r", "b2r"],
+        ["b2r", "b3r"],
+        ["b3r", "b4r"],
+        ["b1", "b2", {"isExhaust":"mainEngine"}],
+        ["b2", "b3", {"isExhaust":"mainEngine"}],
+        ["b3", "b4", {"isExhaust":"mainEngine"}],
+        ["b1l", "b2l"],
+        ["b2l", "b3l"],
+        ["b3l", "b4l"],
+        //["b5r", "b6r"],
+        //["b6r", "b7r"],
+        ["b7r", "b8r"],
+        //["b5l", "b6l"],
+        //["b6l", "b7l"],
+        ["b7l", "b8l"],
+        ["b5", "b6"],
+        ["b6", "b7"],
+        ["b7", "b8"],
+        //vertical
+        {"beamDeform":30000}
+        ["b1l", "b5l"],
+        ["b1", "b5"],
+        ["b1r", "b5r"],
+        ["b2l", "b6l"],
+        ["b2", "b6"],
+        ["b2r", "b6r"],
+        ["b3l", "b7l"],
+        ["b3", "b7"],
+        ["b3r", "b7r"],
+        ["b4l", "b8l"],
+        ["b4", "b8"],
+        ["b4r", "b8r"],
+
+        //crossing
+        {"deformLimitExpansion":""},
+        {"beamDeform":20000}
+        ["b1r", "b6r"],
+        ["b2r", "b5r"],
+        ["b2r", "b7r"],
+        ["b3r", "b6r"],
+        ["b3r", "b8r"],
+        ["b4r", "b7r"],
+        ["b1l", "b6l"],
+        ["b2l", "b5l"],
+        ["b2l", "b7l"],
+        ["b3l", "b6l"],
+        ["b3l", "b8l"],
+        ["b4l", "b7l"],
+        ["b5r", "b1"],
+        ["b1r", "b5"],
+        ["b5", "b1l"],
+        ["b1", "b5l"],
+        ["b2", "b1r"],
+        ["b1", "b2r"],
+        ["b2", "b1l"],
+        ["b1", "b2l"],
+        ["b2r", "b3"],
+        ["b3r", "b2"],
+        ["b2", "b3l"],
+        ["b3", "b2l"],
+        ["b3", "b4l"],
+        ["b4", "b3l"],
+        ["b3r", "b4"],
+        ["b4r", "b3"],
+        ["b4r", "b8"],
+        ["b8r", "b4"],
+        ["b4", "b8l"],
+        ["b4l", "b8"],
+        ["b5l", "b6"],
+        ["b5", "b6l"],
+        ["b6", "b5r"],
+        ["b5", "b6r"],
+        ["b6", "b7r"],
+        ["b6r", "b7"],
+        ["b7", "b8r"],
+        ["b7r", "b8"],
+        ["b6l", "b7"],
+        ["b7l", "b6"],
+        ["b7l", "b8"],
+        ["b8l", "b7"],
+        //internal
+        ["b6l", "b2"],
+        ["b2l", "b6"],
+        ["b6", "b2r"],
+        ["b2", "b6r"],
+        ["b7l", "b3"],
+        ["b3l", "b7"],
+        ["b7", "b3r"],
+        ["b3", "b7r"],
+        ["b5", "b2"],
+        ["b1", "b6"],
+        ["b6", "b3"],
+        ["b2", "b7"],
+        ["b7", "b4"],
+        ["b3", "b8"],
+
+        //rigids
+        {"beamDeform":15000}
+        //lengthwise
+        ["b1l", "b3l"],
+        ["b1", "b3"],
+        ["b1r", "b3r"],
+
+        //roof main shape
+        {"deformLimitExpansion":1.2},
+        {"beamDeform":30000}
+        //pillars
+        ["rf1r", "b5r"],
+        ["rf1l", "b5l"],
+        ["rf2l", "b6l"],
+        ["rf2r", "b6r"],
+        ["rf3l", "b7l"],
+        ["rf3l", "b8l"],
+        ["rf3r", "b7r"],
+        ["rf3r", "b8r"],
+        //widthwise
+        {"beamDeform":20000}
+        ["rf1l", "rf1"],
+        ["rf1", "rf1r"],
+        ["rf2l", "rf2"],
+        ["rf2", "rf2r"],
+        ["rf3l", "rf3"],
+        ["rf3", "rf3r"],
+        //lengthwise
+        {"beamDeform":15000}
+        ["rf1r", "rf2r"],
+        ["rf2r", "rf3r"],
+        ["rf1l", "rf2l"],
+        ["rf2l", "rf3l"],
+        ["rf1", "rf2"],
+        ["rf3", "rf2"],
+
+        //crossing
+        {"deformLimitExpansion":""},
+        {"beamDeform":15000}
+        ["rf1r", "rf2"],
+        ["rf1", "rf2r"],
+        ["rf1", "rf2l"],
+        ["rf1l", "rf2"],
+        ["rf2", "rf3l"],
+        ["rf3", "rf2l"],
+        ["rf2", "rf3r"],
+        ["rf3", "rf2r"],
+        //pillars
+        {"beamDeform":7000}
+        ["rf1l", "b6l"],
+        ["rf2l", "b5l"],
+        ["rf2l", "b7l"],
+        ["rf3l", "b6l"],
+        ["rf1r", "b6r"],
+        ["rf2r", "b5r"],
+        ["rf2r", "b7r"],
+        ["rf3r", "b6r"],
+        ["rf1", "b6l"],
+        ["rf1", "b6r"],
+        ["rf3", "b6l"],
+        ["rf3", "b6r"],
+        ["rf1", "b5r", {"deformGroup":"windshield_break", "deformationTriggerRatio":0.01}],
+        ["rf1r", "b5", {"deformGroup":"windshield_break", "deformationTriggerRatio":0.01}],
+        ["b5", "rf1l", {"deformGroup":"windshield_break", "deformationTriggerRatio":0.01}],
+        ["rf1", "b5l", {"deformGroup":"windshield_break", "deformationTriggerRatio":0.01}],
+        ["b6l", "rf2", {"deformGroup":"windshield_break", "deformationTriggerRatio":0.01}],
+        ["b6", "rf2l", {"deformGroup":"windshield_break", "deformationTriggerRatio":0.01}],
+        ["rf2r", "b6", {"deformGroup":"windshield_break", "deformationTriggerRatio":0.01}],
+        ["b6r", "rf2", {"deformGroup":"windshield_break", "deformationTriggerRatio":0.01}],
+        ["rf3", "b8l", {"deformGroup":"backlight_break", "deformationTriggerRatio":0.01}],
+        ["rf3l", "b8", {"deformGroup":"backlight_break", "deformationTriggerRatio":0.01}],
+        ["rf3", "b8r", {"deformGroup":"backlight_break", "deformationTriggerRatio":0.01}],
+        ["b8", "rf3r", {"deformGroup":"backlight_break", "deformationTriggerRatio":0.01}],
+        ["rf3", "b7r", {"deformGroup":"backlight_break", "deformationTriggerRatio":0.01}],
+        ["rf3r", "b7", {"deformGroup":"backlight_break", "deformationTriggerRatio":0.01}],
+        ["b7", "rf3l", {"deformGroup":"backlight_break", "deformationTriggerRatio":0.01}],
+        ["rf3", "b7l", {"deformGroup":"backlight_break", "deformationTriggerRatio":0.01}],
+
+        //wagon roof main shape
+        {"deformLimitExpansion":1.2},
+        {"beamDeform":20000}
+        //pillars
+        ["rf4r", "r2rr", {"deformGroup":"quarterglass_R_break", "deformationTriggerRatio":0.01}],
+        ["rf4l", "r2ll", {"deformGroup":"quarterglass_L_break", "deformationTriggerRatio":0.01}],
+        //widthwise
+        {"beamDeform":10000}
+        ["rf4r", "rf4", {"deformGroup":"quarterglass_R_break", "deformationTriggerRatio":0.01}],
+        ["rf4", "rf4l", {"deformGroup":"quarterglass_L_break", "deformationTriggerRatio":0.01}],
+        //lengthwise
+        {"beamDeform":7000}
+        ["rf4r", "rf3r", {"deformGroup":"quarterglass_R_break", "deformationTriggerRatio":0.01}],
+        ["rf4l", "rf3l", {"deformGroup":"quarterglass_L_break", "deformationTriggerRatio":0.01}],
+        ["rf3", "rf4"],
+
+        //crossing
+        {"deformLimitExpansion":""},
+        {"beamDeform":8000}
+        ["rf4", "rf3l"],
+        ["rf3", "rf4l"],
+        ["rf4", "rf3r"],
+        ["rf3", "rf4r"],
+        //pillars
+        {"beamDeform":3000}
+        ["rf4r", "b8r", {"deformGroup":"quarterglass_R_break", "deformationTriggerRatio":0.01}],
+        ["rf4r", "b7r", {"deformGroup":"quarterglass_R_break", "deformationTriggerRatio":0.01}],
+        ["rf4r", "r2r", {"deformGroup":"quarterglass_R_break", "deformationTriggerRatio":0.01}],
+        ["rf4r", "r2", {"deformGroup":"quarterglass_R_break", "deformationTriggerRatio":0.01}],
+        ["rf4", "r2rr", {"deformGroup":"quarterglass_R_break", "deformationTriggerRatio":0.01}],
+
+        ["rf4l", "b8l", {"deformGroup":"quarterglass_L_break", "deformationTriggerRatio":0.01}],
+        ["rf4l", "b7l", {"deformGroup":"quarterglass_L_break", "deformationTriggerRatio":0.01}],
+        ["rf4l", "r2l", {"deformGroup":"quarterglass_L_break", "deformationTriggerRatio":0.01}],
+        ["rf4l", "r2", {"deformGroup":"quarterglass_L_break", "deformationTriggerRatio":0.01}],
+        ["rf4", "r2ll", {"deformGroup":"quarterglass_L_break", "deformationTriggerRatio":0.01}],
+
+
+        //rigids
+        {"beamDeform":4000}
+        ["rf1l", "b2l", {"deformGroup":"windshield_break", "deformationTriggerRatio":0.01}],
+        ["rf1l", "b1l", {"deformGroup":"windshield_break", "deformationTriggerRatio":0.01}],
+        ["rf1r", "b1r", {"deformGroup":"windshield_break", "deformationTriggerRatio":0.01}],
+        ["rf1r", "b2r", {"deformGroup":"windshield_break", "deformationTriggerRatio":0.01}],
+        ["rf2l", "b2l"],
+        ["rf2r", "b2r"],
+        ["rf3l", "b3l", {"deformGroup":"backlight_break", "deformationTriggerRatio":0.01}],
+        ["rf3l", "b4l", {"deformGroup":"backlight_break", "deformationTriggerRatio":0.01}],
+        ["rf3r", "b3r", {"deformGroup":"backlight_break", "deformationTriggerRatio":0.01}],
+        ["rf3r", "b4r", {"deformGroup":"backlight_break", "deformationTriggerRatio":0.01}],
+
+        //front end main shape
+        {"deformLimitExpansion":1.2},
+        {"beamDeform":10000}
+        //widthwise
+        ["f2l", "f2"],
+        ["f2", "f2r"],
+        ["f4l", "f4"],
+        ["f4", "f4r"],
+        ["f1ll", "f1l"],
+        ["f1l", "f1"],
+        ["f1", "f1r"],
+        ["f1r", "f1rr"],
+        ["f3ll", "f3l", {"deformGroup":"headlightglass_L_break", "deformationTriggerRatio":0.01}],
+        ["f3l", "f3", {"deformGroup":"headlightglass_L_break", "deformationTriggerRatio":0.01}],
+        ["f3", "f3r", {"deformGroup":"headlightglass_R_break", "deformationTriggerRatio":0.01}],
+        ["f3r", "f3rr", {"deformGroup":"headlightglass_R_break", "deformationTriggerRatio":0.01}],
+        //lengthwise
+        {"beamDeform":9000}
+        ["f1ll", "f2l"],
+        ["f2l", "b1l"],
+        ["f1", "f2"],
+        ["f2", "b1", {"isExhaust":"mainEngine"}],
+        ["f1rr", "f2r"],
+        ["f2r", "b1r"],
+        ["f3rr", "f4r", {"deformGroup":"headlightglass_R_break", "deformationTriggerRatio":0.01}],
+        ["f4r", "b5r"],
+        ["f3", "f4"],
+        ["f4", "b5"],
+        ["f3ll", "f4l", {"deformGroup":"headlightglass_L_break", "deformationTriggerRatio":0.01}],
+        ["f4l", "b5l"],
+        //vertical
+        {"beamDeform":20000}
+        ["f2l", "f4l"],
+        ["f2", "f4"],
+        ["f2r", "f4r"],
+        ["f1ll", "f3ll", {"deformGroup":"headlightglass_L_break", "deformationTriggerRatio":0.01}],
+        ["f1l", "f3l", {"deformGroup":"headlightglass_L_break", "deformationTriggerRatio":0.01}],
+        ["f1", "f3"],
+        ["f1r", "f3r", {"deformGroup":"headlightglass_R_break", "deformationTriggerRatio":0.01}],
+        ["f1rr", "f3rr", {"deformGroup":"headlightglass_R_break", "deformationTriggerRatio":0.01}],
+
+        //crossing
+        {"deformLimitExpansion":""},
+        {"beamDeform":6000}
+        //face
+        ["f1ll", "f3l", {"deformGroup":"headlightglass_L_break", "deformationTriggerRatio":0.01}],
+        ["f1l", "f3ll", {"deformGroup":"headlightglass_L_break", "deformationTriggerRatio":0.01}],
+        ["f1l", "f3"],
+        ["f1", "f3l", {"deformGroup":"headlightglass_L_break", "deformationTriggerRatio":0.01}],
+        ["f3r", "f1", {"deformGroup":"headlightglass_R_break", "deformationTriggerRatio":0.01}],
+        ["f1r", "f3"],
+        ["f1r", "f3rr", {"deformGroup":"headlightglass_R_break", "deformationTriggerRatio":0.01}],
+        ["f1rr", "f3r", {"deformGroup":"headlightglass_R_break", "deformationTriggerRatio":0.01}],
+        ["f2r", "f4"],
+        ["f2", "f4r"],
+        ["f4", "f2l"],
+        ["f4l", "f2"],
+        //weak
+        ["f1r", "f2r"],
+        ["f1r", "f2"],
+        ["f2", "f1rr"],
+        ["f1", "f2r"],
+        ["f1l", "f2"],
+        ["f1l", "f2l"],
+        ["f1ll", "f2"],
+        ["f1", "f2l"],
+        ["f3r", "f4r", {"deformGroup":"headlightglass_R_break", "deformationTriggerRatio":0.01}],
+        ["f3r", "f4", {"deformGroup":"headlightglass_R_break", "deformationTriggerRatio":0.01}],
+        ["f3", "f4r"],
+        ["f3rr", "f4", {"deformGroup":"headlightglass_R_break", "deformationTriggerRatio":0.01}],
+        ["f3l", "f4", {"deformGroup":"headlightglass_L_break", "deformationTriggerRatio":0.01}],
+        ["f3l", "f4l", {"deformGroup":"headlightglass_L_break", "deformationTriggerRatio":0.01}],
+        ["f3ll", "f4", {"deformGroup":"headlightglass_L_break", "deformationTriggerRatio":0.01}],
+        ["f3", "f4l"],
+        ["f1", "f4"],
+        ["f2", "f3"],
+        //strong
+        ["f4", "b5r"],
+        ["f4r", "b5"],
+        ["f4l", "b5"],
+        ["f4", "b5l"],
+        ["f4l", "b1l"],
+        ["f2l", "b5l"],
+        ["f4r", "b1r"],
+        ["f2r", "b5r"],
+        ["f2l", "b1"],
+        ["f2", "b1l"],
+        ["f2", "b1r"],
+        ["f2r", "b1"],
+        ["f4", "b1"],
+        ["f2", "b5"],
+
+
+        //rigids
+        {"beamDeform":3000}
+        ["f1ll", "b1l"],
+        ["f3ll", "b5l", {"deformGroup":"headlightglass_L_break", "deformationTriggerRatio":0.01}],
+        ["f1rr", "b1r"],
+        ["f3rr", "b5r", {"deformGroup":"headlightglass_R_break", "deformationTriggerRatio":0.01}],
+
+        //rear end main shape
+        {"deformLimitExpansion":1.2},
+        {"beamDeform":10000}
+        //widthwise
+        ["r1ll", "r1l", {"deformGroup":"taillight_L_break","deformationTriggerRatio":0.01}],
+        ["r1l", "r1"],
+        ["r1", "r1r"],
+        ["r1r", "r1rr", {"deformGroup":"taillight_R_break","deformationTriggerRatio":0.01}],
+        ["r2ll", "r2l", {"deformGroup":"taillight_L_break","deformationTriggerRatio":0.01}],
+        ["r2l", "r2"],
+        ["r2", "r2r"],
+        ["r2r", "r2rr", {"deformGroup":"taillight_R_break","deformationTriggerRatio":0.01}],
+        //lengthwise
+        {"beamDeform":6000}
+        ["b4l", "r1ll", {"deformGroup":"taillight_L_break","deformationTriggerRatio":0.01}],
+        ["b8l", "r2ll", {"deformGroup":"taillight_L_break","deformationTriggerRatio":0.01}],
+        ["b8", "r2"],
+        ["b8r", "r2rr", {"deformGroup":"taillight_R_break","deformationTriggerRatio":0.01}],
+        ["b4r", "r1rr", {"deformGroup":"taillight_R_break","deformationTriggerRatio":0.01}],
+        ["b4", "r1"],
+        //vertical
+        {"beamDeform":20000}
+        ["r1ll", "r2ll", {"deformGroup":"taillight_L_break","deformationTriggerRatio":0.01}],
+        ["r1l", "r2l"],
+        ["r1", "r2"],
+        ["r1r", "r2r"],
+        ["r1rr", "r2rr", {"deformGroup":"taillight_R_break","deformationTriggerRatio":0.01}],
+
+        //crossing
+        {"deformLimitExpansion":""},
+        {"beamDeform":8000}
+        //face
+        ["r1ll", "r2l", {"deformGroup":"taillight_L_break","deformationTriggerRatio":0.01}],
+        ["r2ll", "r1l", {"deformGroup":"taillight_L_break","deformationTriggerRatio":0.01}],
+        ["r1l", "r2"],
+        ["r2l", "r1"],
+        ["r1", "r2r"],
+        ["r2", "r1r"],
+        ["r1r", "r2rr", {"deformGroup":"taillight_R_break","deformationTriggerRatio":0.01}],
+        ["r1rr", "r2r", {"deformGroup":"taillight_R_break","deformationTriggerRatio":0.01}],
+        {"beamDeform":4000}
+        ["r1ll", "b8l", {"deformGroup":"taillight_L_break","deformationTriggerRatio":0.01}],
+        ["b4l", "r2ll", {"deformGroup":"taillight_L_break","deformationTriggerRatio":0.01}],
+        ["b8r", "r1rr", {"deformGroup":"taillight_R_break","deformationTriggerRatio":0.01}],
+        ["b4r", "r2rr", {"deformGroup":"taillight_R_break","deformationTriggerRatio":0.01}],
+        ["r1", "b4r"],
+        ["b4", "r1rr", {"deformGroup":"taillight_R_break","deformationTriggerRatio":0.01}],
+        ["r1r", "b4r"],
+        ["r1r", "b4"],
+        ["r1ll", "b4", {"deformGroup":"taillight_L_break","deformationTriggerRatio":0.01}],
+        ["b4l", "r1"],
+        ["r1l", "b4"],
+        ["r1l", "b4l"],
+        ["r2ll", "b8", {"deformGroup":"taillight_L_break","deformationTriggerRatio":0.01}],
+        ["b8l", "r2"],
+        ["r2l", "b8"],
+        ["r2l", "b8l"],
+        ["r2", "b8r"],
+        ["b8", "r2rr", {"deformGroup":"taillight_R_break","deformationTriggerRatio":0.01}],
+        ["r2r", "b8"],
+        ["r2r", "b8r"],
+
+        //door dent
+        {"beamDeform":3500}
+        {"deformGroup":"doorglass_FR_break","deformationTriggerRatio":0.05}
+        ["d1r", "d2r", {"beamDeform":21500}],
+        ["d1r", "b1r", {"beamDeform":21500}],
+        ["d1r", "b2r", {"beamDeform":21500}],
+        ["d2r", "b5r", {"beamDeform":21500}],
+        ["d2r", "b6r", {"beamDeform":21500}],
+        ["b2r", "d2r", {"beamDeform":14500}],
+        ["b6r", "d1r", {"beamDeform":14500}],
+        ["d1r", "b5r", {"beamDeform":14500}],
+        ["b1r", "d2r", {"beamDeform":14500}],
+        ["d2r", "rf1r"],
+        ["d2r", "rf2r"],
+        ["d1r", "b1"],
+        ["d1r", "b2"],
+        ["d2r", "b5"],
+        ["d2r", "b6"],
+        {"deformGroup":"doorglass_FL_break","deformationTriggerRatio":0.05}
+        ["d1l", "d2l", {"beamDeform":21500}],
+        ["d1l", "b1l", {"beamDeform":21500}],
+        ["d1l", "b2l", {"beamDeform":21500}],
+        ["d2l", "b5l", {"beamDeform":21500}],
+        ["d2l", "b6l", {"beamDeform":21500}],
+        ["b2l", "d2l", {"beamDeform":14500}],
+        ["b6l", "d1l", {"beamDeform":14500}],
+        ["d1l", "b5l", {"beamDeform":14500}],
+        ["b1l", "d2l", {"beamDeform":14500}],
+        ["d2l", "rf1l"],
+        ["d2l", "rf2l"],
+        ["d1l", "b1"],
+        ["d1l", "b2"],
+        ["d2l", "b5"],
+        ["d2l", "b6"],
+        {"deformGroup":"doorglass_RR_break","deformationTriggerRatio":0.05}
+        ["b6r", "d3r", {"beamDeform":21500}],
+        ["d3r", "b7r", {"beamDeform":21500}],
+        ["d3r", "b2r", {"beamDeform":21500}],
+        ["d3r", "b3r", {"beamDeform":21500}],
+        ["d3r", "rf2r"],
+        ["d3r", "rf3r"],
+        ["d3r", "b6"],
+        ["d3r", "b7"],
+        ["d3r", "b2"],
+        ["d3r", "b3"],
+        {"deformGroup":"doorglass_RL_break","deformationTriggerRatio":0.05}
+        ["b6l", "d3l", {"beamDeform":21500}],
+        ["d3l", "b7l", {"beamDeform":21500}],
+        ["d3l", "b2l", {"beamDeform":21500}],
+        ["d3l", "b3l", {"beamDeform":21500}],
+        ["d3l", "rf2l"],
+        ["d3l", "rf3l"],
+        ["d3l", "b6"],
+        ["d3l", "b7"],
+        ["d3l", "b2"],
+        ["d3l", "b3"],
+        {"deformGroup":""}
+    ],
+
+  "triangles": [
+
+    ["id1:", "id2:", "id3:"],
+    {"groundModel":"metal"},
+
+    //front
+    {"dragCoef":15},
+    ["f3rr", "f1rr", "f1r"],
+    ["f1r", "f3r", "f3rr"],
+    ["f3r", "f1r", "f1"],
+    ["f1", "f3", "f3r"],
+    ["f3", "f1", "f1l"],
+    ["f1l", "f3l", "f3"],
+    ["f3l", "f1l", "f1ll"],
+    ["f1ll", "f3ll", "f3l"],
+
+    //rear
+    {"dragCoef":15},
+    ["r2ll", "r1ll", "r1l"],
+    ["r1l", "r2l", "r2ll"],
+    ["r2l", "r1l", "r1"],
+    ["r1", "r2", "r2l"],
+    ["r2", "r1", "r1r"],
+    ["r1r", "r2r", "r2"],
+    ["r2r", "r1r", "r1rr"],
+    ["r1rr", "r2rr", "r2r"],
+
+    //sides
+    {"dragCoef":50},
+    ["f3ll", "f1ll", "f2l"],
+    ["f2l",  "f4l",  "f3ll"],
+    ["f4l",  "f2l",  "b1l"],
+    ["b1l",  "b5l",  "f4l"],
+    ["b7l",  "b3l",  "b4l"],
+    ["b4l",  "b8l",  "b7l"],
+    ["b8l",  "b4l",  "r1ll"],
+    ["r1ll", "r2ll", "b8l"],
+    ["rf3l", "b7l",  "b8l"],
+    ["rf2l", "rf1l", "b6l"],
+    ["rf1l", "d2l", "b6l"],
+    ["rf1l", "b5l", "d2l"],
+    ["d2l", "b5l", "b1l"],
+    ["b1l", "d1l", "d2l"],
+    ["d2l", "d1l", "b2l"],
+    ["b2l", "b6l", "d2l"],
+    ["rf2l", "d3l", "rf3l"],
+    ["b6l", "d3l", "rf2l"],
+    ["d3l", "b7l", "rf3l"],
+    ["d3l", "b2l", "b3l"],
+    ["d3l", "b6l", "b2l"],
+    ["d3l", "b3l", "b7l"],
+
+    ["f1rr", "f3rr", "f2r"],
+    ["f4r",  "f2r",  "f3rr"],
+    ["f2r",  "f4r",  "b1r"],
+    ["b5r",  "b1r",  "f4r"],
+    ["b3r",  "b7r",  "b4r"],
+    ["b8r",  "b4r",  "b7r"],
+    ["b4r",  "b8r",  "r1rr"],
+    ["r2rr", "r1rr", "b8r"],
+    ["b7r",  "rf3r", "b8r"],
+    ["rf1r", "rf2r", "b6r"],
+    ["rf1r", "d2r", "b5r"],
+    ["rf1r", "b6r", "d2r"],
+    ["b6r", "b2r", "d1r"],
+    ["d1r", "d2r", "b6r"],
+    ["d2r", "d1r", "b1r"],
+    ["b1r", "b5r", "d2r"],
+    ["rf3r", "d3r", "rf2r"],
+    ["b7r", "d3r", "rf3r"],
+    ["d3r", "b6r", "rf2r"],
+    ["d3r", "b3r", "b2r"],
+    ["d3r", "b2r", "b6r"],
+    ["d3r", "b7r", "b3r"],
+
+    //top
+    {"dragCoef":30},
+    ["f4", "f3", "f3l"],
+    ["f3l", "f3ll", "f4l"],
+    ["f4l", "f4", "f3l"],
+    ["f4r", "f3rr", "f3r"],
+    ["f3r", "f3", "f4"],
+    ["f4", "f4r", "f3r"],
+    ["b5r", "f4r", "f4"],
+    ["f4", "b5", "b5r"],
+    ["b5", "f4", "f4l"],
+    ["f4l", "b5l", "b5"],
+    ["rf1", "b5l", "rf1l"],
+    ["rf1", "b5", "b5l"],
+    ["rf1", "b5r", "b5"],
+    ["rf1r", "b5r", "rf1"],
+    ["rf1", "rf1l", "rf2l"],
+    ["rf2r", "rf1r", "rf1"],
+    ["rf2r", "rf1", "rf2"],
+    ["rf2", "rf1", "rf2l"],
+    ["rf2", "rf2l", "rf3l"],
+    ["rf3l", "rf3", "rf2"],
+    ["rf2r", "rf2", "rf3"],
+    ["rf3", "rf3r", "rf2r"],
+
+
+    //bottom
+    ["f1l", "f2l", "f1ll"],
+    ["f1l", "f1", "f2"],
+    ["f1", "f1r", "f2"],
+    ["f1r", "f1rr", "f2r"],
+    ["f1r", "f2r", "f2"],
+    ["f1l", "f2", "f2l"],
+    ["f2", "b1", "f2l"],
+    ["f2", "f2r", "b1"],
+    ["f2r", "b1r", "b1"],
+    ["f2l", "b1", "b1l"],
+    ["b1l", "b1", "d1l"],
+    ["d1l", "b2", "b2l"],
+    ["b1", "b1r", "d1r"],
+    ["d1r", "b2r", "b2"],
+    ["d1l", "b1", "b2"],
+    ["b1", "d1r", "b2"],
+    ["b2l", "b2", "b3"],
+    ["b2", "b2r", "b3"],
+    ["b3", "b2r", "b3r"],
+    ["b2l", "b3", "b3l"],
+    ["b3", "b3r", "b4r"],
+    ["b3", "b4l", "b3l"],
+    ["b3", "b4r", "b4"],
+    ["b4", "b4l", "b3"],
+    ["b4l", "r1l", "r1ll"],
+    ["r1l", "b4", "r1"],
+    ["r1l", "b4l", "b4"],
+    ["r1", "b4", "r1r"],
+    ["r1r", "b4r", "r1rr"],
+    ["r1r", "b4", "b4r"],
+
+    //wagon
+    ["rf4r", "b8r", "rf3r"],
+    ["rf4r", "r2rr", "b8r"],
+    ["rf3l", "b8l", "rf4l"],
+    ["rf4l", "b8l", "r2ll"],
+    ["rf3l", "rf4l", "rf3"],
+    ["rf3", "rf4r", "rf3r"],
+    ["rf3", "rf4l", "rf4"],
+    ["rf3", "rf4", "rf4r"],
+    ["rf4l", "r2ll", "r2l"],
+    ["rf4", "r2l", "r2"],
+    ["rf4l", "r2l", "rf4"],
+    ["rf4", "r2", "r2r"],
+    ["r2r", "rf4r", "rf4"],
+    ["rf4r", "r2r", "r2rr"],
+    ],
+}
+}
